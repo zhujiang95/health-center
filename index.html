@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>健康中心</title>
+<link rel="stylesheet" href="css/style.css?v=20261227a">
+<!-- 暗夜模式：主题初始化与暗色样式（宿主提供，独立运行 404 忽略） -->
+<script src="../../js/theme.js"></script>
+<link rel="stylesheet" href="../../css/theme-dark.css?v=1.0.1">
+</head>
+<body>
+
+<!-- 顶部栏 -->
+<header class="topbar">
+  <div class="tb-row">
+    <div class="brand">
+      <div class="brand-seal">🩺</div>
+      <div class="brand-text">
+        <h1>健康中心</h1>
+        <span id="hdrSub">体检报告 · 指标趋势 · 年度对比</span>
+      </div>
+    </div>
+    <div class="topbar-tools">
+      <button class="icon-btn" id="btnSearch" title="搜索">🔍</button>
+      <button class="icon-btn" id="btnTheme" title="深浅色切换">🌓</button>
+      <button class="icon-btn" id="btnHome" title="返回小家庭">⌂</button>
+    </div>
+  </div>
+  <div class="search-row" id="searchRow" style="display:none">
+    <input id="searchInput" placeholder="搜索成员 / 医院 / 日期 / 指标名…">
+  </div>
+</header>
+
+<!-- 主区 -->
+<main id="main">
+  <section class="view active" id="view-reports"><div class="scroll-area" id="repWrap"></div></section>
+  <section class="view" id="view-compare"><div class="scroll-area" id="cmpWrap"></div></section>
+  <section class="view" id="view-me"><div class="scroll-area" id="meWrap"></div></section>
+  <div class="fab-col" id="fabCol"><button class="fab" id="fab">＋ 报告</button></div>
+</main>
+
+<!-- 底部导航 -->
+<nav class="tabbar">
+  <button id="tab-reports" class="on">
+    <svg viewBox="0 0 24 24"><rect x="5" y="3.5" width="14" height="17" rx="2"/><path d="M9 8h6M9 12h6M9 16h4"/><path d="M12 11.2v3.6M10.2 13h3.6"/></svg>
+    <span>报告</span>
+  </button>
+  <button id="tab-compare">
+    <svg viewBox="0 0 24 24"><path d="M4 20V9M10 20V4M16 20v-8M22 20H2"/></svg>
+    <span>对比</span>
+  </button>
+  <button id="tab-me">
+    <svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.5"/><path d="M5 20a7 7 0 0 1 14 0"/></svg>
+    <span>我的</span>
+  </button>
+</nav>
+
+<!-- 隐藏文件输入：照片压缩为 dataURL（≤2 张）；导入 JSON -->
+<input type="file" id="photoInput" accept="image/*" style="display:none">
+<input type="file" id="importInput" accept="application/json,.json" style="display:none">
+
+<!-- 图片预览层 -->
+<div class="imgview hidden" id="imgview"><img id="imgviewEl" alt=""><button id="imgviewClose">✕</button></div>
+
+<!-- 底部弹层 -->
+<div class="sheet-mask" id="sheetMask"><div class="sheet"><div id="sheetBody"></div></div></div>
+
+<!-- 确认弹窗 -->
+<div class="modal-mask" id="modalMask">
+  <div class="modal">
+    <div class="modal-title" id="modalTitle"></div>
+    <div class="modal-msg" id="modalMsg"></div>
+    <div class="modal-btns">
+      <button id="modalCancel">取消</button>
+      <button id="modalOk" class="danger">确定</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+<div class="data-ver" id="dataVer"></div>
+
+<!-- 宿主环境（小家庭加载时存在；独立运行时 404 忽略） -->
+<script src="../../js/host.js?v=1.9.0"></script>
+<script src="../../js/sync.js?v=1.6.0"></script>
+<script src="js/store.js?v=20261227a"></script>
+<script src="js/cal-sync.js?v=20261227a"></script>
+<script src="js/app.js?v=20261227a"></script>
+</body>
+</html>
