@@ -26,6 +26,11 @@
   --radius: 16px;
   --shadow: 0 6px 24px rgba(74, 56, 34, .10);
   --shadow-sm: 0 2px 10px rgba(74, 56, 34, .08);
+  /* 模块特有语义变量（暗色值见文件末尾 html[data-theme="dark"] 块） */
+  --brand-grad: linear-gradient(135deg, #a87c2e 0%, #8c6423 100%); /* 顶栏/FAB/主按钮品牌渐变 */
+  --brand-ink: #f7f3e8;      /* 品牌渐变实底上的浅色文字（顶栏/toast） */
+  --on-primary-ink: #fdf9ef; /* 主色实底上的浅色文字（FAB/选中 chip/主按钮） */
+  --search-ink: #33302a;     /* 顶栏搜索框文字（框底为半透明浅色） */
 }
 
 * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
@@ -50,8 +55,8 @@ input, textarea, select { font-family: inherit; }
   flex: none;
   display: flex;
   flex-direction: column;
-  background: linear-gradient(135deg, #a87c2e 0%, #8c6423 100%);
-  color: #f7f3e8;
+  background: var(--brand-grad);
+  color: var(--brand-ink);
   box-shadow: 0 2px 12px rgba(92, 70, 34, .18);
   z-index: 20;
 }
@@ -75,7 +80,7 @@ input, textarea, select { font-family: inherit; }
 .search-row { padding: 0 14px 10px; }
 .search-row input {
   width: 100%; border: none; border-radius: 12px; padding: 9px 12px;
-  background: rgba(255, 255, 255, .92); color: #33302a; font-size: 13px; outline: none;
+  background: rgba(255, 255, 255, .92); color: var(--search-ink); font-size: 13px; outline: none;
 }
 
 /* ===== 主区 ===== */
@@ -86,7 +91,7 @@ input, textarea, select { font-family: inherit; }
 .fab-col { position: absolute; right: 14px; bottom: 84px; z-index: 15; }
 .fab {
   padding: 12px 18px; border-radius: 999px; font-size: 14px; font-weight: 600;
-  background: linear-gradient(135deg, #a87c2e, #8c6423); color: #fdf9ef;
+  background: var(--brand-grad); color: var(--on-primary-ink);
   box-shadow: 0 6px 16px rgba(140, 100, 35, .35);
 }
 .fab:active { transform: scale(.96); }
@@ -112,7 +117,7 @@ input, textarea, select { font-family: inherit; }
   background: var(--surface); color: var(--ink-2); box-shadow: var(--shadow-sm);
   border: 1px solid transparent; white-space: nowrap;
 }
-.filter-chips button.on { background: var(--primary); color: #fdf9ef; font-weight: 600; }
+.filter-chips button.on { background: var(--primary); color: var(--on-primary-ink); font-weight: 600; }
 .filter-chips.status { padding-bottom: 6px; }
 
 /* ===== 报告卡片 ===== */
@@ -222,7 +227,7 @@ input, textarea, select { font-family: inherit; }
 .f-grid3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; }
 .seg { display: flex; gap: 8px; }
 .seg button { flex: 1; padding: 9px; border-radius: 12px; font-size: 13px; background: var(--ok-bg); color: var(--ink-2); }
-.seg button.on { background: var(--primary); color: #fdf9ef; font-weight: 600; }
+.seg button.on { background: var(--primary); color: var(--on-primary-ink); font-weight: 600; }
 .f-hint { font-size: 11px; color: var(--accent); margin-top: -6px; margin-bottom: 10px; line-height: 1.6; }
 .f-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
 .f-chips button { padding: 5px 12px; border-radius: 999px; font-size: 12px; background: var(--ok-bg); color: var(--ink-2); }
@@ -242,7 +247,7 @@ input, textarea, select { font-family: inherit; }
 .ph-add .plus { font-size: 22px; }
 .sheet-actions { display: flex; gap: 10px; padding: 14px 2px 4px; }
 .btn { flex: 1; padding: 12px; border-radius: 14px; font-size: 14px; font-weight: 600; background: var(--ok-bg); color: var(--ink-2); }
-.btn.primary { background: linear-gradient(135deg, #a87c2e, #8c6423); color: #fdf9ef; box-shadow: 0 4px 12px rgba(140, 100, 35, .3); }
+.btn.primary { background: var(--brand-grad); color: var(--on-primary-ink); box-shadow: 0 4px 12px rgba(140, 100, 35, .3); }
 .btn.danger { background: var(--danger-bg); color: var(--danger); }
 
 /* ===== 详情 ===== */
@@ -293,11 +298,11 @@ input, textarea, select { font-family: inherit; }
 .modal-btns { display: flex; gap: 10px; }
 .modal-btns button { flex: 1; padding: 10px; border-radius: 12px; font-size: 14px; background: var(--ok-bg); color: var(--ink-2); }
 .modal-btns button.danger { background: var(--danger-bg); color: var(--danger); font-weight: 700; }
-.modal-btns button.primary { background: var(--primary); color: #fdf9ef; font-weight: 700; }
+.modal-btns button.primary { background: var(--primary); color: var(--on-primary-ink); font-weight: 700; }
 
 .toast {
   position: fixed; left: 50%; bottom: 110px; transform: translateX(-50%) translateY(8px);
-  background: rgba(40, 34, 24, .92); color: #f7f3e8; font-size: 13px;
+  background: rgba(40, 34, 24, .92); color: var(--brand-ink); font-size: 13px;
   padding: 9px 18px; border-radius: 999px; opacity: 0; pointer-events: none;
   transition: all .22s; z-index: 99; max-width: 80vw; text-align: center;
 }
@@ -307,3 +312,39 @@ input, textarea, select { font-family: inherit; }
 @media (min-width: 640px) {
   .scroll-area { padding-left: 16px; padding-right: 16px; }
 }
+
+/* ============================================================
+   暗夜模式（html[data-theme="dark"]）
+   公共变量值与宿主 css/theme-dark.css 保持一致，主壳内嵌时两处同值不冲突；
+   独立打开（宿主暗色样式 404）由本块兜底。theme.js 负责在 <html> 上置 data-theme。
+   ============================================================ */
+html[data-theme="dark"] {
+  --bg: #161311;
+  --surface: #211d1a;
+  --ink: #e8e4dc;
+  --ink-2: #c9c2b8;
+  --muted: #9a938a;
+  --line: rgba(255, 255, 255, .10);
+  --primary: #d06a44;
+  --primary-deep: #b8542f;
+  --primary-soft: rgba(208, 106, 68, .16);
+  --accent: #e09a62;
+  --accent-soft: rgba(224, 154, 98, .16);
+  --danger: #e07a6a;
+  --danger-bg: rgba(224, 122, 106, .14);
+  --warn: #e0a34a;
+  --warn-bg: rgba(224, 163, 74, .16);
+  --mid: #d4b354;
+  --mid-bg: rgba(212, 179, 84, .14);
+  --ok-bg: rgba(255, 255, 255, .06);
+  --ok-ink: #a89f93;
+  --shadow: 0 6px 24px rgba(0, 0, 0, .40);
+  --shadow-sm: 0 2px 10px rgba(0, 0, 0, .30);
+  /* 模块特有变量（light 值见 :root）：琥珀棕金品牌在暗夜下转深，浅色文字对比 ≥4.5:1 */
+  --brand-grad: linear-gradient(135deg, #8a6423 0%, #6e5019 100%);
+  color-scheme: dark;
+}
+
+/* 暗色下用 --line 作文字色的元素（未测"缺"项 / 列表箭头）近不可见，降调为可读灰 */
+html[data-theme="dark"] .hc-cmp-miss { color: #6f695e; }
+html[data-theme="dark"] .me-row .m-arrow { color: #5f584e; }
