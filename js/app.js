@@ -769,6 +769,15 @@
   $('tab-reports').addEventListener('click', function () { switchTab('reports'); });
   $('tab-compare').addEventListener('click', function () { switchTab('compare'); });
   $('tab-me').addEventListener('click', function () { switchTab('me'); });
+  // 生长记录（平级 tab）：全屏内嵌层展示模块页（不跳出，带返回条）；关闭时复位 src 停掉页面定时器
+  var growthOpen = function (open) {
+    var lay = $('growthEmbed'), fr = $('geFrame');
+    if (!lay || !fr) return;
+    if (open) { fr.src = '../growth-tracker/index.html?embed=1'; lay.classList.add('show'); }
+    else { lay.classList.remove('show'); fr.src = 'about:blank'; }
+  };
+  $('tab-growth').addEventListener('click', function () { growthOpen(true); });
+  $('geBack').addEventListener('click', function () { growthOpen(false); });
   $('btnSearch').addEventListener('click', function () {
     state.searchOpen = !state.searchOpen;
     if (!state.searchOpen) { state.search = ''; $('searchInput').value = ''; }

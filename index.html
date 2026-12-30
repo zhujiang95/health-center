@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>健康中心</title>
-<link rel="stylesheet" href="css/style.css?v=20261227b">
+<link rel="stylesheet" href="css/style.css?v=20261230b">
 <!-- 暗夜模式：主题初始化与暗色样式（宿主提供，独立运行 404 忽略） -->
 <script src="../../js/theme.js"></script>
 <!-- 独立打开时宿主脚本 404，由模块内 js/theme.js 兜底（幂等，不重复接线） -->
@@ -52,6 +52,10 @@
     <svg viewBox="0 0 24 24"><path d="M4 20V9M10 20V4M16 20v-8M22 20H2"/></svg>
     <span>对比</span>
   </button>
+  <button id="tab-growth">
+    <svg viewBox="0 0 24 24"><path d="M3 20h18"/><path d="M4 15c4-1 6.5-4 8.5-8C14 4.5 16.5 3.5 20 3.5"/><circle cx="19" cy="6.5" r="1.5"/></svg>
+    <span>生长记录</span>
+  </button>
   <button id="tab-me">
     <svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.5"/><path d="M5 20a7 7 0 0 1 14 0"/></svg>
     <span>我的</span>
@@ -80,6 +84,12 @@
   </div>
 </div>
 
+<!-- 生长记录内嵌层：不跳出模块，同域 iframe 内嵌 + 返回条 -->
+<div class="growth-embed" id="growthEmbed">
+  <div class="ge-bar"><button id="geBack">‹ 返回健康中心</button><b>生长记录</b></div>
+  <iframe id="geFrame" src="about:blank" title="生长记录"></iframe>
+</div>
+
 <div class="toast" id="toast"></div>
 <div class="data-ver" id="dataVer"></div>
 
@@ -88,6 +98,6 @@
 <script src="../../js/sync.js?v=1.6.0"></script>
 <script src="js/store.js?v=20261227a"></script>
 <script src="js/cal-sync.js?v=20261227a"></script>
-<script src="js/app.js?v=20261227a"></script>
+<script src="js/app.js?v=20261230b"></script>
 </body>
 </html>

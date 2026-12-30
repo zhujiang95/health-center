@@ -281,6 +281,25 @@ input, textarea, select { font-family: inherit; }
 .tabbar svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
 .tabbar button.on { color: var(--primary); font-weight: 600; }
 
+/* ===== 生长记录内嵌层（全屏 iframe + 返回条，压过顶栏/底导航） ===== */
+.growth-embed {
+  position: fixed; inset: 0; z-index: 90; background: var(--bg);
+  display: none; flex-direction: column;
+}
+.growth-embed.show { display: flex; }
+.ge-bar {
+  flex: none; display: flex; align-items: center; gap: 10px;
+  padding: calc(10px + env(safe-area-inset-top)) 14px 10px;
+  background: var(--surface); border-bottom: 1px solid var(--line);
+}
+.ge-bar button {
+  border: none; background: var(--bg); color: var(--ink); font-size: 14px; font-weight: 600;
+  padding: 8px 14px; border-radius: 20px; cursor: pointer;
+}
+.ge-bar button:active { opacity: .7; }
+.ge-bar b { font-size: 15px; }
+.growth-embed iframe { flex: 1; width: 100%; border: 0; background: var(--bg); }
+
 /* ===== 弹层 ===== */
 .sheet-mask, .modal-mask {
   position: fixed; inset: 0; z-index: 60; background: rgba(30, 24, 14, .45);
