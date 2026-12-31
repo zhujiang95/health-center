@@ -79,6 +79,17 @@
     compressPhoto(file, photoPickerCb);
   });
 
+  /* ---------- 统一图片预览：整组报告照片 + 起始下标（../../js/imgviewer.js） ---------- */
+  function openReportPhotos(r, start) {
+    var cat = ((r.kind || '') + (r.member ? ' · ' + r.member : '') + (r.date ? ' ' + r.date : '')).trim();
+    var items = (r.photos || []).map(function (u) {
+      var it = { dataUrl: u, category: cat };
+      if (r.note) it.note = r.note;
+      return it;
+    });
+    XJImgViewer.open(items, start);
+  }
+
   /* ---------- 全局状态 ---------- */
   var state = {
     tab: 'reports',
@@ -139,7 +150,7 @@
     var st = S.indStats(rep.id);
     var pending = rep.review ? '' : ' <span class="it-tag pend">待确认</span>';
     var photos = (rep.photos || []).length
-      ? '<div class="hc-ph-row">' + rep.photos.map(function (p) { return '<img src="' + p + '" alt="">'; }).join('') + '</div>' : '';
+      ? '<div class="hc-ph-row">' + rep.photos.map(function (p, i) { return '<img src="' + p + '" data-lph="' + i + '" alt="">'; }).join('') + '</div>' : '';
     return '<div class="item-card" data-id="' + rep.id + '">' +
       '<div class="it-top">' +
       '<span class="it-icon">' + (KIND_ICON[rep.kind] || '🩺') + '</span>' +
@@ -563,8 +574,7 @@
 
     $('sheetBody').querySelectorAll('[data-ph]').forEach(function (img) {
       img.addEventListener('click', function () {
-        $('imgviewEl').src = img.getAttribute('src');
-        $('imgview').classList.remove('hidden');
+        openReportPhotos(r, parseInt(img.getAttribute('data-ph'), 10) || 0);
       });
     });
     $('sheetBody').querySelectorAll('[data-trend]').forEach(function (b) {
@@ -789,10 +799,6 @@
   });
   $('fab').addEventListener('click', function () { openReportForm(null); });
   $('btnHome').addEventListener('click', function () { location.href = '../../index.html'; });
-  $('imgviewClose').addEventListener('click', function () {
-    $('imgview').classList.add('hidden');
-    $('imgviewEl').src = '';
-  });
   $('sheetMask').addEventListener('click', function (e) {
     if (e.target === this) { photoPickerCb = null; closeSheet(); }
   });
@@ -809,6 +815,13 @@
     var yChip = t.closest('[data-year]');
     if (yChip) { state.fYear = yChip.getAttribute('data-year') || ''; refresh(); return; }
     if (t.closest('[data-abnchip]')) { state.fAbn = !state.fAbn; refresh(); return; }
+    var lph = t.closest('[data-lph]'); // 列表照片：预览整组报告照片，不进详情
+    if (lph) {
+      var lcard = lph.closest('.item-card');
+      var lrep = lcard && lcard.getAttribute('data-id') ? S.report(lcard.getAttribute('data-id')) : null;
+      if (lrep) openReportPhotos(lrep, parseInt(lph.getAttribute('data-lph'), 10) || 0);
+      return;
+    }
     var card = t.closest('.item-card');
     if (card && card.getAttribute('data-id')) openRepDetail(card.getAttribute('data-id'));
   });
@@ -853,6 +866,8 @@
   /* ---------- 启动 ---------- */
   function boot() {
     $('dataVer').textContent = 'v' + VERSION;
+    // 存储写满提示
+    S.onQuota = function () { toast('存储空间不足，最新修改可能未保存'); };
     S.onChange = refresh;
     if (window.XJSync) {
       window.XJSync.init();

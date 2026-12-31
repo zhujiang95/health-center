@@ -17,7 +17,7 @@
  * 删除：逻辑删除（del/delTs），合并时删除态胜出，防多端"复活"；删除报告级联删除其指标。
  */
 window.HC = window.HC || {};
-window.HC.version = '1.0.0';
+window.HC.version = '1.0.1';
 
 (function () {
   'use strict';
@@ -75,7 +75,7 @@ window.HC.version = '1.0.0';
       Math.random().toString(36).slice(2, 6);
   }
   function newId(p) {
-    return (p || 'h') + Date.now().toString(36) + Math.floor(Math.random() * 1e6).toString(36);
+    return (p || 'h') + Date.now().toString(36) + Math.floor(Math.random() * 1e12).toString(36);
   }
   function deviceId() {
     try {

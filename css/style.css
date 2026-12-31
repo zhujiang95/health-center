@@ -48,7 +48,6 @@ body {
 }
 button { font-family: inherit; border: none; background: none; cursor: pointer; color: inherit; }
 input, textarea, select { font-family: inherit; }
-.hidden { display: none !important; }
 
 /* ===== 顶部栏 ===== */
 .topbar {
@@ -263,14 +262,6 @@ input, textarea, select { font-family: inherit; }
 .kv .v { flex: 1; word-break: break-all; }
 .d-ops { display: flex; flex-wrap: wrap; gap: 8px; padding-top: 12px; }
 .d-ops .btn { flex: 1 1 40%; padding: 10px; font-size: 13px; }
-
-/* ===== 图片预览层 ===== */
-.imgview { position: fixed; inset: 0; z-index: 90; background: rgba(20, 16, 10, .92); display: flex; align-items: center; justify-content: center; }
-.imgview img { max-width: 94vw; max-height: 88vh; border-radius: 8px; }
-.imgview button {
-  position: absolute; top: 14px; right: 14px; width: 40px; height: 40px; border-radius: 50%;
-  background: rgba(255, 255, 255, .16); color: #fff; font-size: 17px;
-}
 
 /* ===== 底部导航 ===== */
 .tabbar {
