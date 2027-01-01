@@ -804,8 +804,11 @@
   });
   $('modalCancel').addEventListener('click', closeModal);
   $('modalOk').addEventListener('click', function () {
+    /* 2027-01-02 巡检修复：closeModal() 内部置 modalCb=null，先关窗再读恒为 null，
+     * 确认回调静默不执行（与 belonging-mgr v1.8.1 同款 bug）。先暂存回调再关窗。 */
+    var cb = modalCb;
     closeModal();
-    if (modalCb) modalCb();
+    if (cb) cb();
   });
 
   $('repWrap').addEventListener('click', function (e) {
